@@ -61,7 +61,9 @@ return {
 
         callback = function()
           vim.schedule(function()
-            if get_explorer() then
+            -- Skip when already open, or when Neovim is a one-shot editor
+            -- for Git (commit messages, interactive rebase).
+            if get_explorer() or vim.tbl_contains({ "gitcommit", "gitrebase" }, vim.bo.filetype) then
               return
             end
 

@@ -1,6 +1,6 @@
 # Neovim configuration
 
-This is a [LazyVim](https://lazyvim.github.io/) configuration with local Oxocarbon, Telescope, blink.cmp, Snacks Explorer, and local overrides for TypeScript, Go, Rust, Python, Docker, SQL, Protocol Buffers, and GraphQL.
+This is a [LazyVim](https://lazyvim.github.io/) configuration with the local Cendre theme (Oxocarbon is also bundled), Telescope, blink.cmp, Snacks Explorer, and local overrides for TypeScript, Go, Rust, Python, Docker, SQL, Protocol Buffers, and GraphQL.
 
 ## Setup
 
@@ -16,9 +16,11 @@ Put this repository at `~/.config/nvim` and run `nvim`. The first launch install
 | `lua/config/options.lua`                        | Editor choices that must be set before plugins load.            |
 | `lua/config/features.lua`                       | Switches for optional local features.                           |
 | `lua/config/lazy.lua`                           | lazy.nvim bootstrap and shared defaults.                        |
-| `colors/oxocarbon.lua`                          | Entry point for `:colorscheme oxocarbon`.                       |
-| `lua/oxocarbon/`                                | Local theme highlights, palette, and color utilities.           |
-| `lua/lualine/themes/oxocarbon.lua`              | Matching statusline theme.                                      |
+| `lua/plugins/core/colorscheme.lua`              | Active colorscheme (`cendre`).                                  |
+| `lua/cendre/`, `colors/cendre.lua`              | Cendre theme; `:CendreBackground hard\|medium\|soft`.           |
+| `lua/oxocarbon/`, `colors/oxocarbon.lua`        | Alternative Oxocarbon theme.                                    |
+| `lua/lualine/themes/`                           | Matching statusline themes.                                     |
+| `lua/mdpreview/`                                | Live Markdown preview in the browser (needs `pandoc`).          |
 | `lua/dbfmt/`                                    | Local formatter for PostgreSQL, CQL, MongoDB, JSON, and Redis.  |
 | `lua/plugins/init.lua`                          | Imports the core, editor, language, and enabled optional specs. |
 | `lua/plugins/{core,editor,languages,optional}/` | Plugin specs and overrides, grouped by purpose.                 |
@@ -67,6 +69,8 @@ For a plugin already provided by LazyVim, add a spec with the same plugin name t
 | `<leader>fp` | Find files in the plugin installation directory. |
 | `<leader>gg` | Open LazyGit.                                    |
 | `<leader>D`  | Toggle the database UI.                          |
+| `<leader>mp` | Toggle the Markdown browser preview.             |
+| `<leader>ms` | Stop the Markdown browser preview.               |
 
 The explorer also opens after startup without taking editor focus. For the remaining shortcuts and defaults, see [LazyVim's keymap documentation](https://lazyvim.github.io/keymaps).
 

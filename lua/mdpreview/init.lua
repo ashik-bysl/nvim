@@ -1,5 +1,3 @@
-
-
 local M = {}
 
 local uv = vim.uv or vim.loop
@@ -203,6 +201,15 @@ end
 
 local function handle_request(client, request)
   local method, path = request:match("^(%u+)%s+([^%s]+)")
+
+  -- Only answer requests addressed to the loopback name we serve on. Without this,
+  -- a web page can use DNS rebinding to point its own hostname at 127.0.0.1 and
+  -- read the previewed buffer.
+  local host = vim.trim(request:match("\n[Hh][Oo][Ss][Tt]:([^\r\n]*)") or ""):lower()
+  local port = tostring(state.port)
+  if host ~= "127.0.0.1:" .. port and host ~= "localhost:" .. port then
+    return response(client, "403 Forbidden", "text/plain", "Forbidden")
+  end
 
   if method ~= "GET" then
     return response(client, "405 Method Not Allowed", "text/plain", "Method not allowed")

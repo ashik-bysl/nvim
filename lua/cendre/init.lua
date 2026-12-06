@@ -62,7 +62,9 @@ local function register_command()
       return
     end
     M.config.background = name
-    M.load()
+    -- Go through :colorscheme so ColorScheme autocmds (lualine, bufferline, ...)
+    -- pick up the new depth instead of keeping the old one.
+    vim.cmd.colorscheme("cendre")
     vim.notify("cendre: " .. name)
   end, {
     nargs = "?",
@@ -97,6 +99,9 @@ function M.load()
     vim.cmd("hi clear")
   end
   vim.g.colors_name = "cendre"
+  -- The lualine theme is computed from the palette when required; drop the cached
+  -- copy so it follows the current background and transparency settings.
+  package.loaded["lualine.themes.cendre"] = nil
   vim.o.termguicolors = true
   vim.o.background = "dark"
 
