@@ -26,7 +26,7 @@ local function check()
   end
 
   local servers = values(plugins["nvim-lspconfig"], "opts", false).servers
-  for _, name in ipairs({ "gopls", "rust_analyzer", "vtsls", "pyright", "dockerls", "buf_ls", "graphql" }) do
+  for _, name in ipairs({ "gopls", "rust_analyzer", "vtsls", "basedpyright", "dockerls", "buf_ls", "graphql" }) do
     assert(servers[name], name .. " language server is missing")
   end
 
