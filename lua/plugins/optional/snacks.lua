@@ -6,8 +6,15 @@ return {
         enabled = true,
         replace_netrw = true,
       },
-
+      formatters = { file = { icon_width = 1 } },
       picker = {
+        icons = {
+          tree = {
+            vertical = "│", -- continuing guide line
+            middle = "├", -- entry with siblings below
+            last = "└", -- last entry in a folder
+          },
+        },
         sources = {
           explorer = {
             -- Keep Explorer alive when switching back to editor.
