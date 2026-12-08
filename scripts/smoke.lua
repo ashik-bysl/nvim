@@ -21,12 +21,12 @@ local function check()
     assert(not seen[parser], "duplicate Treesitter parser: " .. parser)
     seen[parser] = true
   end
-  for _, parser in ipairs({ "go", "gosum", "rust", "ron", "dockerfile", "proto", "graphql" }) do
+  for _, parser in ipairs({ "go", "gosum", "rust", "ron", "dockerfile", "proto", "graphql", "slint" }) do
     assert(seen[parser], parser .. " parser is missing")
   end
 
   local servers = values(plugins["nvim-lspconfig"], "opts", false).servers
-  for _, name in ipairs({ "gopls", "rust_analyzer", "vtsls", "basedpyright", "dockerls", "buf_ls", "graphql" }) do
+  for _, name in ipairs({ "gopls", "rust_analyzer", "vtsls", "basedpyright", "dockerls", "buf_ls", "graphql", "slint_lsp" }) do
     assert(servers[name], name .. " language server is missing")
   end
 
@@ -48,6 +48,7 @@ local function check()
 
   assert(vim.filetype.match({ filename = "service.proto" }) == "proto", "Proto filetype is missing")
   assert(vim.filetype.match({ filename = "query.graphql" }) == "graphql", "GraphQL filetype is missing")
+  assert(vim.filetype.match({ filename = "app.slint" }) == "slint", "Slint filetype is missing")
   assert(vim.filetype.match({ filename = "buf.yaml" }) == "buf-config", "Buf config filetype is missing")
 
   local linters = values(plugins["nvim-lint"], "opts", false).linters_by_ft

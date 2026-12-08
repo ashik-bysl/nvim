@@ -1,6 +1,6 @@
 # Neovim configuration
 
-This is a [LazyVim](https://lazyvim.github.io/) configuration with the local Cendre theme (Oxocarbon is also bundled), Telescope, blink.cmp, Snacks Explorer, and local overrides for TypeScript, Go, Rust, Python, Docker, SQL, Protocol Buffers, and GraphQL.
+This is a [LazyVim](https://lazyvim.github.io/) configuration with the local Cendre theme (Oxocarbon is also bundled), Telescope, blink.cmp, Snacks Explorer, and local overrides for TypeScript, Go, Rust, Python, Docker, SQL, Protocol Buffers, GraphQL, and Slint.
 
 ## Setup
 
@@ -27,7 +27,7 @@ Put this repository at `~/.config/nvim` and run `nvim`. The first launch install
 
 The enabled extras are TypeScript, JSON, Telescope, and mini.starter. Local specs add or adjust the theme, completion, explorer, formatting, language servers, Treesitter parsers, database tools, and Git UI.
 
-The formatting module uses Conform with Go imports, Black for Python, rustfmt for Rust, and Prettier for web files. The Proto module uses the Buf CLI for `.proto` completion, diagnostics, navigation, and formatting; it also recognizes Buf configuration files. The GraphQL module adds syntax, completion, diagnostics, and Prettier formatting. GraphQL language services require a project GraphQL config and the `graphql` package. Inspect `:ConformInfo` and `:LspInfo` when a formatter or server does not attach.
+The formatting module uses Conform with Go imports, Black for Python, rustfmt for Rust, and Prettier for web files. The Proto module uses the Buf CLI for `.proto` completion, diagnostics, navigation, and formatting; it also recognizes Buf configuration files. The GraphQL module adds syntax, completion, diagnostics, and Prettier formatting. GraphQL language services require a project GraphQL config and the `graphql` package. The Slint module adds syntax, completion, diagnostics, formatting, and live preview (`<leader>cp`) for `.slint` files through `slint-lsp`. Inspect `:ConformInfo` and `:LspInfo` when a formatter or server does not attach.
 
 The `dbfmt` plugin (`lua/dbfmt/`, enabled by `lua/plugins/languages/dbfmt.lua`) formats SQL and NoSQL without any external tool, and registers itself with Conform, so `<leader>cf` and format-on-save use it. It claims these filetypes:
 
@@ -71,6 +71,7 @@ For a plugin already provided by LazyVim, add a spec with the same plugin name t
 | `<leader>D`  | Toggle the database UI.                          |
 | `<leader>mp` | Toggle the Markdown browser preview.             |
 | `<leader>ms` | Stop the Markdown browser preview.               |
+| `<leader>cp` | Preview the component in a `.slint` file.        |
 
 The explorer also opens after startup without taking editor focus. For the remaining shortcuts and defaults, see [LazyVim's keymap documentation](https://lazyvim.github.io/keymaps).
 
@@ -82,4 +83,4 @@ From this directory, run:
 nvim -i NONE --headless -c 'luafile scripts/smoke.lua' -c 'qa!'
 ```
 
-The check verifies that the resolved plugin set, theme, picker, formatter and server specs, parser list, filetypes, and keymaps are coherent. For a manual check after changing language specs, open representative Go, Rust, TypeScript, Python, Dockerfile, SQL, `.proto`, and `.graphql` files; inspect `:LspInfo`, `:Mason`, `:ConformInfo`, completion, diagnostics, and formatting. Python uses Pyright and flake8; shell files use shellcheck and shfmt. Formatting falls back to an LSP when no configured formatter is available.
+The check verifies that the resolved plugin set, theme, picker, formatter and server specs, parser list, filetypes, and keymaps are coherent. For a manual check after changing language specs, open representative Go, Rust, TypeScript, Python, Dockerfile, SQL, `.proto`, `.graphql`, and `.slint` files; inspect `:LspInfo`, `:Mason`, `:ConformInfo`, completion, diagnostics, and formatting. Python uses Pyright and flake8; shell files use shellcheck and shfmt. Formatting falls back to an LSP when no configured formatter is available.
